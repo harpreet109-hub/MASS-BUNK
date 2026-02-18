@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+  
+[build.environment]
+  NODE_OPTIONS = "--max-old-space-size=4096"
+  NPM_FLAGS = "--no-audit"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  included_files = ["data/db.json"]  # Include if using local DB (read-only on Netlify)
